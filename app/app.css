@@ -1,15 +1,112 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+:root {
+  color-scheme: light;
 }
 
 html,
 body {
-  @apply bg-white dark:bg-gray-950;
+  margin: 0;
+  padding: 0;
+  background-color: #FFFFFF; /* Clean white */
+  color: #334155; /* Slate 700 for high readability */
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
+/* InCred-inspired Cream/Peach Hero Gradient */
+.bg-cream-hero {
+  background: linear-gradient(180deg, #FDF5EC 0%, #FFFFFF 100%);
+}
+
+/* Custom Light Glassmorphism & Panel Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(12, 70, 160, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(12, 70, 160, 0.08);
+}
+
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 20px -10px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 91, 0, 0.4);
+  box-shadow: 0 20px 40px -15px rgba(255, 91, 0, 0.15);
+  transform: translateY(-6px);
+}
+
+/* Soft B2B Background Grid */
+.bg-grid-pattern {
+  background-color: #FFFFFF;
+  background-image: 
+    radial-gradient(circle at 80% 20%, rgba(12, 70, 160, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(255, 91, 0, 0.03) 0%, transparent 40%),
+    linear-gradient(rgba(12, 70, 160, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(12, 70, 160, 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Orange Accent Highlight Border */
+.orange-card-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 91, 0, 0.1);
+}
+
+.orange-card-hover:hover {
+  border-color: #FF5B00;
+  box-shadow: 0 15px 35px -15px rgba(255, 91, 0, 0.2);
+  transform: translateY(-4px);
+}
+
+/* Floating Animation for WhatsApp button */
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
   }
 }
+
+.animate-bounce-slow {
+  animation: bounce-slow 3s infinite ease-in-out;
+}
+
+/* Image zoom transition */
+.image-zoom-hover {
+  overflow: hidden;
+}
+.image-zoom-hover img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.image-zoom-hover:hover img {
+  transform: scale(1.05);
+}
+
+/* Custom interactive outline utility */
+.interactive-focus:focus-visible {
+  outline: 2px solid #FF5B00;
+  outline-offset: 4px;
+}
+
+/* Form constraint indicators */
+input:user-invalid,
+textarea:user-invalid,
+select:user-invalid {
+  border-color: #EF4444 !important;
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.2);
+}
+
+
+
